@@ -13,7 +13,3 @@ driver/.tmp_versions/
 tests/test_basic
 tests/test_stress
 tests/*.o
-
-# Generated test logs
-logs/*.log
-!logs/*.log
