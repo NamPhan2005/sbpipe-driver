@@ -16,3 +16,4 @@ tests/*.o
 
 # Generated test logs
 logs/*.log
+!logs/*.log
