@@ -1,0 +1,110 @@
+
+  sbpipe QEMU Automated Verification Suite
+  Date   : Tue Dec 15 20:12:41 UTC 2026
+  Kernel : 5.15.163-edu (x86_64)
+  CPUs   : 2
+
+
+>>> [LOAD] insmod sbpipe.ko (default capacity=4096)
+
+Running sbpipe functional test suite (capacity=4096)
+
+[RUN ] TC-01  : Device nodes /dev/sbpipe0 & /dev/sbpipe1
+[PASS] TC-01 
+[RUN ] TC-02  : Device independence & capacity parameter
+[PASS] TC-02 
+[RUN ] TC-03  : stream_open() -> lseek() returns ESPIPE
+[PASS] TC-03 
+[RUN ] TC-04  : read() FIFO order, consume & wrap-around
+[PASS] TC-04 
+[RUN ] TC-05  : read() blocks on empty buffer until write
+[PASS] TC-05 
+[RUN ] TC-06  : read() returns 0 (EOF) when no writers
+[PASS] TC-06 
+[RUN ] TC-07  : write() stores max available bytes
+[PASS] TC-07 
+[RUN ] TC-08  : write() blocks on full buffer until read
+[PASS] TC-08 
+[RUN ] TC-09  : write() <= 64B atomic, never interleaved
+[PASS] TC-09 
+[RUN ] TC-10  : O_NONBLOCK returns EAGAIN instead of sleep
+[PASS] TC-10 
+[RUN ] TC-11  : Signal interrupts sleeping read()/write()
+[PASS] TC-11 
+[RUN ] TC-12  : Invalid user pointer -> EFAULT, unchanged
+[PASS] TC-12 
+[RUN ] TC-13  : poll() reports POLLIN/POLLOUT/POLLHUP
+[PASS] TC-13 
+
+Summary: 13/13 passed, 0 failed
+
+[RUN ] TC-14  : rmmod refused while open, clean removal after close
+    [OK  ] rmmod correctly refused while /dev/sbpipe0 is open
+    [OK  ] rmmod succeeded cleanly after closing all file descriptors
+[PASS] TC-14
+
+>>> [PARAM] Testing custom capacity=256...
+
+Running sbpipe functional test suite (capacity=256)
+
+[RUN ] TC-01  : Device nodes /dev/sbpipe0 & /dev/sbpipe1
+[PASS] TC-01 
+[RUN ] TC-02  : Device independence & capacity parameter
+[PASS] TC-02 
+[RUN ] TC-03  : stream_open() -> lseek() returns ESPIPE
+[PASS] TC-03 
+[RUN ] TC-04  : read() FIFO order, consume & wrap-around
+[PASS] TC-04 
+[RUN ] TC-05  : read() blocks on empty buffer until write
+[PASS] TC-05 
+[RUN ] TC-06  : read() returns 0 (EOF) when no writers
+[PASS] TC-06 
+[RUN ] TC-07  : write() stores max available bytes
+[PASS] TC-07 
+[RUN ] TC-08  : write() blocks on full buffer until read
+[PASS] TC-08 
+[RUN ] TC-09  : write() <= 64B atomic, never interleaved
+[PASS] TC-09 
+[RUN ] TC-10  : O_NONBLOCK returns EAGAIN instead of sleep
+[PASS] TC-10 
+[RUN ] TC-11  : Signal interrupts sleeping read()/write()
+[PASS] TC-11 
+[RUN ] TC-12  : Invalid user pointer -> EFAULT, unchanged
+[PASS] TC-12 
+[RUN ] TC-13  : poll() reports POLLIN/POLLOUT/POLLHUP
+[PASS] TC-13 
+
+Summary: 13/13 passed, 0 failed
+
+>>> [STRESS] Reloading sbpipe.ko and running TC-15 (60s)...
+
+TC-15 Stress Test: 4 writers + 4 readers, duration=60s, dev=/dev/sbpipe0
+
+  [INFO] Progress: 10/60s ...
+  [INFO] Progress: 20/60s ...
+  [INFO] Progress: 30/60s ...
+  [INFO] Progress: 40/60s ...
+  [INFO] Progress: 50/60s ...
+  [INFO] Progress: 60/60s ...
+
+Elapsed time       : 60.01 s
+Packets written    : 8452432 (515.90 MB, 8.60 MB/s)
+Packets read       : 8452432
+Lost packets       : 0
+Duplicate packets  : 0
+Corrupt/interleave : 0
+Partial writes/rds : 0 / 0
+Out-of-range/sysc  : 0 / 0
+
+[PASS] TC-15  : Every single byte was read exactly once!
+
+[RUN ] DMESG  : Checking kernel log for Oops / BUG / WARNING
+[  691.231695] sbpipe: loaded successfully, major=248, devices=2, capacity=4096
+[  694.970241] sbpipe: unloaded cleanly
+[  696.200390] sbpipe: loaded successfully, major=248, devices=2, capacity=256
+[  698.797344] sbpipe: unloaded cleanly
+[  698.856864] sbpipe: loaded successfully, major=248, devices=2, capacity=4096
+[  760.135327] sbpipe: unloaded cleanly
+[PASS] DMESG  : Clean kernel log (no Oops/BUG/WARNING)
+
+FINAL VERDICT: ALL TESTS PASSED (exit 0)

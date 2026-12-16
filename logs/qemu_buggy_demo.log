@@ -1,0 +1,24 @@
+
+  Intentional Bug Demo in QEMU (sbpipe_buggy.ko - NO LOCK)
+  Date   : Tue Dec 15 20:15:06 UTC 2026
+  Kernel : 5.15.163-edu (x86_64)
+  CPUs   : 2
+
+>>> Running TC-15 stress test (10s, 4W+4R) against BUGGY driver...
+
+TC-15 Stress Test: 4 writers + 4 readers, duration=10s, dev=/dev/sbpipe0
+
+  [INFO] Progress: 10/10s ...
+
+Elapsed time       : 10.02 s
+Packets written    : 1224172 (74.72 MB, 7.46 MB/s)
+Packets read       : 1224307
+Lost packets       : 43011
+Duplicate packets  : 43038
+Corrupt/interleave : 108
+Partial writes/rds : 0 / 0
+Out-of-range/sysc  : 0 / 3
+
+[FAIL] TC-15  : Concurrency / data integrity violation detected!
+ 
+[VERIFIED] Stress test successfully caught the concurrency bug (rc=1)!
