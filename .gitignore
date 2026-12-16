@@ -1,0 +1,18 @@
+# Kernel module build artifacts
+driver/*.o
+driver/*.ko
+driver/*.mod
+driver/*.mod.c
+driver/*.mod.o
+driver/*.order
+driver/*.symvers
+driver/.*.cmd
+driver/.tmp_versions/
+
+# User-space test binaries
+tests/test_basic
+tests/test_stress
+tests/*.o
+
+# Generated test logs
+logs/*.log
